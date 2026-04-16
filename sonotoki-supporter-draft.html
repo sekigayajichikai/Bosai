@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>その時サポーター — 関ヶ谷自治会</title>
+<style>
+  :root {
+    --warm: #5B7E3B;
+    --warm-light: #EAF2E0;
+    --accent: #E08D3C;
+    --bg: #FAFAF6;
+    --text: #333;
+    --text-light: #666;
+    --card-bg: #fff;
+    --interview: #FFF3E0;
+    --interview-border: #E08D3C;
+    --skin: #F5D0B0;
+    --skin-shadow: #E8B88A;
+    --hair-gray: #999;
+    --hair-dark: #4A3728;
+    --hair-black: #2C2C2C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--warm) 0%, #7A9E5A 100%);
+    color: #fff;
+    text-align: center;
+    padding: 2.5rem 1.5rem 1rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2rem;
+    padding: 0.3rem 1.2rem;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+  .hero > p {
+    font-size: 1rem;
+    opacity: 0.92;
+    max-width: 540px;
+    margin: 0 auto 1.5rem;
+  }
+  .hero-illust {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 360px;
+  }
+
+  /* ── ページ内ナビ ── */
+  .page-nav {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1.2rem 1.2rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .page-nav a {
+    display: block;
+    background: #fff;
+    border: 2px solid #E8E2D6;
+    border-radius: 10px;
+    padding: 0.8rem 0.6rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.4;
+  }
+  .page-nav a:hover {
+    border-color: var(--accent);
+    background: #FFF8F0;
+  }
+  .page-nav a span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+
+  /* ── Section ── */
+  section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem;
+  }
+  .section-label {
+    font-size: 0.8rem;
+    color: var(--warm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  /* ── 定義セクション ── */
+  .definition {
+    background: var(--warm-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+  .definition p {
+    font-size: 1.05rem;
+    flex: 1;
+  }
+  .definition-illust {
+    flex-shrink: 0;
+  }
+
+  /* ── メリット ── */
+  .merit-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .merit-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .merit-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-top: 0.2rem;
+  }
+  .merit-text { flex: 1; }
+  .merit-text strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .merit-text p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  /* ── ペルソナカード ── */
+  .persona-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .persona-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--warm);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .persona-avatar {
+    flex-shrink: 0;
+  }
+  .persona-text { flex: 1; }
+  .persona-card .name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--warm);
+    margin-bottom: 0.3rem;
+  }
+  .persona-card .desc {
+    font-size: 0.95rem;
+    color: var(--text-light);
+  }
+
+  /* ── Q&A ── */
+  .qa-list { list-style: none; }
+  .qa-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .qa-q {
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .qa-q::before {
+    content: "Q";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .qa-a {
+    padding: 0 1.2rem 1rem 3.4rem;
+    font-size: 0.93rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── 流れセクション ── */
+  .flow-illust {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .flow-num {
+    min-width: 2rem;
+    height: 2rem;
+    background: var(--warm);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .flow-text {
+    font-size: 0.95rem;
+  }
+  .flow-text strong { color: var(--text); }
+
+  /* ── CTA ── */
+  .cta-box {
+    text-align: center;
+    background: var(--warm-light);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .cta-box p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #06C755;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.85; }
+  .cta-sub {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.8rem;
+  }
+
+  /* ── Safety net ── */
+  .safety-net {
+    background: #F5F5F0;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* ── ヒアリング箇所マーク ── */
+  .interview-note {
+    background: var(--interview);
+    border-left: 3px solid var(--interview-border);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.85rem;
+    color: #8B5E2F;
+  }
+  .interview-note::before {
+    content: "🎤 ヒアリング項目 ｜ ";
+    font-weight: 700;
+  }
+
+  /* ── Footer ── */
+  .page-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.8rem;
+    color: #999;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid #e8e8e0;
+    margin: 0.5rem 0;
+  }
+  .sample-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #888;
+    color: #fff;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+  }
+  .sample-banner span {
+    font-weight: normal;
+    font-size: 12px;
+    display: block;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">これはサンプルです（実際のページではありません）<span>DX委員会・防災部での検討用ドラフト</span></div>
+
+<!-- ━━━━━━━━━━ HERO ━━━━━━━━━━ -->
+<div class="hero">
+  <div class="hero-badge">関ヶ谷自治会 防災</div>
+  <h1>「その時」、<br>あなたの隣にいる人</h1>
+  <p>震災が起きたとき、ご近所で声をかけ合い、助け合うための仕組み。<br>それが「その時サポーター」です。</p>
+
+  <!-- ヒーローイラスト：住宅街でご近所の人たちが声をかけ合う場面 -->
+  <div class="hero-illust">
+    <svg viewBox="0 0 360 180" width="360" height="180" xmlns="http://www.w3.org/2000/svg">
+      <!-- 空 -->
+      <rect width="360" height="180" fill="none"/>
+      <!-- 家々 -->
+      <g opacity="0.35">
+        <!-- 家1 -->
+        <rect x="10" y="80" width="50" height="45" rx="3" fill="#fff"/>
+        <polygon points="10,80 35,58 60,80" fill="#D4836B"/>
+        <rect x="25" y="100" width="12" height="25" rx="1" fill="#8B6E5A"/>
+        <rect x="42" y="90" width="10" height="10" rx="1" fill="#B8D4E8"/>
+        <!-- 家2 -->
+        <rect x="70" y="72" width="55" height="53" rx="3" fill="#fff"/>
+        <polygon points="70,72 97,48 125,72" fill="#7A9E5A"/>
+        <rect x="82" y="95" width="12" height="30" rx="1" fill="#8B6E5A"/>
+        <rect x="100" y="82" width="12" height="12" rx="1" fill="#B8D4E8"/>
+        <!-- 家3 -->
+        <rect x="250" y="75" width="50" height="50" rx="3" fill="#fff"/>
+        <polygon points="250,75 275,55 300,75" fill="#D4836B"/>
+        <rect x="265" y="98" width="12" height="27" rx="1" fill="#8B6E5A"/>
+        <rect x="255" y="85" width="10" height="10" rx="1" fill="#B8D4E8"/>
+        <!-- 家4 -->
+        <rect x="305" y="80" width="45" height="45" rx="3" fill="#fff"/>
+        <polygon points="305,80 327,62 350,80" fill="#7A9E5A"/>
+        <rect x="317" y="100" width="10" height="25" rx="1" fill="#8B6E5A"/>
+      </g>
+      <!-- 地面 -->
+      <rect x="0" y="125" width="360" height="55" rx="0" fill="rgba(255,255,255,0.15)"/>
+      <!-- 木 -->
+      <g opacity="0.3">
+        <rect x="143" y="85" width="5" height="40" fill="#8B6E5A"/>
+        <circle cx="145" cy="72" r="20" fill="#5B7E3B"/>
+        <rect x="215" y="90" width="4" height="35" fill="#8B6E5A"/>
+        <circle cx="217" cy="78" r="16" fill="#7A9E5A"/>
+      </g>
+
+      <!-- 人物たち（中央に集まって会話している） -->
+      <!-- 人物A：高齢女性（杖あり） -->
+      <g transform="translate(130, 105)">
+        <circle cx="0" cy="-20" r="10" fill="#F5D0B0"/><!-- 顔 -->
+        <ellipse cx="0" cy="-24" rx="11" ry="8" fill="#E8E8E8"/><!-- 白髪 -->
+        <circle cx="0" cy="-20" r="9.5" fill="#F5D0B0"/>
+        <circle cx="-3" cy="-21" r="1.2" fill="#333"/><!-- 左目 -->
+        <circle cx="3" cy="-21" r="1.2" fill="#333"/><!-- 右目 -->
+        <path d="M-3,-17 Q0,-14 3,-17" stroke="#E08D3C" stroke-width="1.5" fill="none"/><!-- 笑顔 -->
+        <rect x="-8" y="-8" width="16" height="22" rx="6" fill="#8E6BAA"/><!-- 服 -->
+        <line x1="-6" y1="0" x2="-14" y2="14" stroke="#8E6BAA" stroke-width="3.5" stroke-linecap="round"/><!-- 左腕 -->
+        <line x1="6" y1="0" x2="12" y2="12" stroke="#8E6BAA" stroke-width="3.5" stroke-linecap="round"/><!-- 右腕 -->
+        <line x1="-3" y1="14" x2="-5" y2="32" stroke="#555" stroke-width="3" stroke-linecap="round"/><!-- 左足 -->
+        <line x1="3" y1="14" x2="5" y2="32" stroke="#555" stroke-width="3" stroke-linecap="round"/><!-- 右足 -->
+        <!-- 杖 -->
+        <line x1="-14" y1="14" x2="-16" y2="38" stroke="#A0845C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-18,38 Q-16,42 -12,38" stroke="#A0845C" stroke-width="2" fill="none"/>
+      </g>
+
+      <!-- 人物B：中年男性（手を振っている） -->
+      <g transform="translate(170, 100)">
+        <circle cx="0" cy="-22" r="11" fill="#F5D0B0"/><!-- 顔 -->
+        <path d="M-10,-28 Q0,-36 10,-28" fill="#4A3728"/><!-- 髪 -->
+        <circle cx="-3" cy="-23" r="1.3" fill="#333"/>
+        <circle cx="4" cy="-23" r="1.3" fill="#333"/>
+        <path d="M-3,-18 Q0.5,-15 4,-18" stroke="#E08D3C" stroke-width="1.5" fill="none"/><!-- 笑顔 -->
+        <rect x="-9" y="-9" width="18" height="24" rx="6" fill="#4A7AB5"/><!-- 服 -->
+        <line x1="-7" y1="0" x2="-16" y2="-10" stroke="#4A7AB5" stroke-width="4" stroke-linecap="round"/><!-- 左腕（振っている） -->
+        <circle cx="-17" cy="-12" r="3.5" fill="#F5D0B0"/><!-- 手 -->
+        <line x1="7" y1="0" x2="14" y2="10" stroke="#4A7AB5" stroke-width="4" stroke-linecap="round"/><!-- 右腕 -->
+        <line x1="-4" y1="15" x2="-6" y2="37" stroke="#555" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="4" y1="15" x2="6" y2="37" stroke="#555" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- 人物C：高校生（元気なポーズ） -->
+      <g transform="translate(215, 100)">
+        <circle cx="0" cy="-23" r="11" fill="#F5D0B0"/><!-- 顔 -->
+        <path d="M-10,-30 Q0,-38 10,-30 L9,-24 -9,-24 Z" fill="#2C2C2C"/><!-- 黒髪 -->
+        <circle cx="-3" cy="-24" r="1.3" fill="#333"/>
+        <circle cx="4" cy="-24" r="1.3" fill="#333"/>
+        <path d="M-4,-19 Q0.5,-15 5,-19" stroke="#E08D3C" stroke-width="1.8" fill="none"/><!-- 大きな笑顔 -->
+        <rect x="-9" y="-10" width="18" height="26" rx="6" fill="#fff"/><!-- 白いシャツ -->
+        <rect x="-9" y="-10" width="18" height="8" rx="3" fill="#E8E8E8"/><!-- 襟 -->
+        <line x1="-7" y1="2" x2="-18" y2="-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><!-- 左腕（上げている） -->
+        <circle cx="-19" cy="-8" r="3.5" fill="#F5D0B0"/>
+        <line x1="7" y1="2" x2="18" y2="-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><!-- 右腕（上げている） -->
+        <circle cx="19" cy="-6" r="3.5" fill="#F5D0B0"/>
+        <line x1="-4" y1="16" x2="-5" y2="38" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="4" y1="16" x2="5" y2="38" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- 吹き出し -->
+      <g>
+        <rect x="148" y="46" width="70" height="24" rx="12" fill="rgba(255,255,255,0.9)"/>
+        <polygon points="175,70 180,76 185,70" fill="rgba(255,255,255,0.9)"/>
+        <text x="183" y="62" text-anchor="middle" font-size="11" fill="#5B7E3B" font-weight="700" font-family="sans-serif">大丈夫？</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ━━━━━━━━━━ ページ内ナビ ━━━━━━━━━━ -->
+<nav class="page-nav">
+  <a href="#about">「その時サポーター」って？<span>▼ くわしく</span></a>
+  <a href="#merit">登録するとどうなる？<span>▼ 3つのメリット</span></a>
+  <a href="#qa">よくある心配ごと<span>▼ Q&amp;A</span></a>
+  <a href="#flow">震災時の動き方<span>▼ ステップ</span></a>
+</nav>
+
+<!-- ━━━━━━━━━━ 定義 ━━━━━━━━━━ -->
+<section id="about">
+  <div class="section-label">ABOUT</div>
+  <h2>「その時サポーター」って？</h2>
+
+  <div class="definition">
+    <p>大きな地震が起きた「その時」に、<strong>ご近所で声をかけ合い、気にかけ合う人</strong>のこと。<br>
+    特別な資格も体力も必要ありません。<br>
+    「できる範囲で、気にかけ合う」。それだけで、地域の安心が変わります。</p>
+    <!-- 握手・つながりのアイコン -->
+    <div class="definition-illust">
+      <svg viewBox="0 0 80 80" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="#D4E8C2" opacity="0.5"/>
+        <!-- 左の手 -->
+        <path d="M18,45 Q22,38 30,40 L38,42" stroke="#E8B88A" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="16" cy="46" r="4" fill="#F5D0B0"/>
+        <!-- 右の手 -->
+        <path d="M62,45 Q58,38 50,40 L42,42" stroke="#E8B88A" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="64" cy="46" r="4" fill="#F5D0B0"/>
+        <!-- 握手のハート -->
+        <path d="M40,35 C40,30 34,28 34,33 C34,37 40,42 40,42 C40,42 46,37 46,33 C46,28 40,30 40,35Z" fill="#E08D3C" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="interview-note">
+    「その時サポーター」の正式な定義・位置づけを確認。防災指針や要綱に記載はある？　名称の由来は？（以前は「防災ボランティアサポーター」だった？）
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ━━━━━━━━━━ 3つのメリット ━━━━━━━━━━ -->
+<section id="merit">
+  <div class="section-label">MERIT</div>
+  <h2>登録すると、こんなことにつながります</h2>
+
+  <div class="merit-grid">
+    <div class="merit-card">
+      <div class="merit-icon" style="background: #EAF2E0;">
+        <svg viewBox="0 0 32 32" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="12" r="6" fill="#5B7E3B"/>
+          <path d="M8,26 Q8,20 16,20 Q24,20 24,26" fill="#5B7E3B"/>
+        </svg>
+      </div>
+      <div class="merit-text">
+        <strong>あなた自身の備えになる</strong>
+        <p>震災時にどう動けばいいかを事前に知っておけます。「何をすればいいか分からない」という不安が減ります。</p>
+      </div>
+    </div>
+    <div class="merit-card">
+      <div class="merit-icon" style="background: #FFF3E0;">
+        <svg viewBox="0 0 32 32" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="12" r="5" fill="#E08D3C"/>
+          <circle cx="22" cy="12" r="5" fill="#E08D3C"/>
+          <path d="M4,26 Q4,20 10,20 Q14,20 15,22" fill="#E08D3C"/>
+          <path d="M17,22 Q18,20 22,20 Q28,20 28,26" fill="#E08D3C"/>
+        </svg>
+      </div>
+      <div class="merit-text">
+        <strong>ご近所の安心につながる</strong>
+        <p>「あの人が気にかけてくれている」と思える存在がいるだけで、とくに高齢のひとり暮らしの方には大きな安心です。</p>
+      </div>
+    </div>
+    <div class="merit-card">
+      <div class="merit-icon" style="background: #E8F0E0;">
+        <svg viewBox="0 0 32 32" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="14" r="4" fill="#5B7E3B"/>
+          <circle cx="16" cy="10" r="4" fill="#5B7E3B"/>
+          <circle cx="24" cy="14" r="4" fill="#5B7E3B"/>
+          <path d="M16,6 C16,3 12,1.5 12,5 C12,7.5 16,11 16,11 C16,11 20,7.5 20,5 C20,1.5 16,3 16,6Z" fill="#E08D3C" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="merit-text">
+        <strong>地域の「共助」の力になる</strong>
+        <p>行政の支援が届くまでの間、一番頼りになるのはご近所の力。サポーターが増えるほど、地域全体の安心が広がります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ━━━━━━━━━━ こんなサポーターさん ━━━━━━━━━━ -->
+<section>
+  <div class="section-label">EXAMPLES</div>
+  <h2>たとえば、こんなサポーターさん</h2>
+
+  <div class="persona-grid">
+    <div class="persona-card">
+      <div class="persona-avatar">
+        <svg viewBox="0 0 56 56" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="28" fill="#F0E6F6"/>
+          <circle cx="28" cy="22" r="10" fill="#F5D0B0"/>
+          <ellipse cx="28" cy="18" rx="11" ry="7" fill="#E0E0E0"/>
+          <circle cx="28" cy="22" r="9.5" fill="#F5D0B0"/>
+          <circle cx="25" cy="21" r="1.2" fill="#333"/>
+          <circle cx="31" cy="21" r="1.2" fill="#333"/>
+          <path d="M25,25 Q28,28 31,25" stroke="#E08D3C" stroke-width="1.3" fill="none"/>
+          <path d="M16,38 Q16,32 28,32 Q40,32 40,38 L40,56 L16,56 Z" fill="#8E6BAA"/>
+        </svg>
+      </div>
+      <div class="persona-text">
+        <div class="name">Aさん（70代・女性）</div>
+        <div class="desc">足腰は弱くなったけど、避難所の受付で3時間、笑顔でみんなを迎えることならできる。<br>「座ってできることなら任せて」</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar">
+        <svg viewBox="0 0 56 56" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="28" fill="#DAEAF5"/>
+          <circle cx="28" cy="22" r="10.5" fill="#F5D0B0"/>
+          <path d="M18,18 Q28,10 38,18 L37,22 19,22 Z" fill="#4A3728"/>
+          <circle cx="25" cy="22" r="1.3" fill="#333"/>
+          <circle cx="31" cy="22" r="1.3" fill="#333"/>
+          <path d="M25,26 Q28,29 31,26" stroke="#E08D3C" stroke-width="1.3" fill="none"/>
+          <path d="M16,38 Q16,32 28,32 Q40,32 40,38 L40,56 L16,56 Z" fill="#4A7AB5"/>
+        </svg>
+      </div>
+      <div class="persona-text">
+        <div class="name">Bさん（40代・男性）</div>
+        <div class="desc">平日は仕事で地域にいないけど、在宅の日は近所のお年寄りの安否確認をLINEで報告。<br>「5分でできることから」</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar">
+        <svg viewBox="0 0 56 56" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="28" fill="#FFF3E0"/>
+          <circle cx="28" cy="22" r="10.5" fill="#F5D0B0"/>
+          <path d="M18,17 Q28,8 38,17 L37,22 19,22 Z" fill="#2C2C2C"/>
+          <circle cx="25" cy="22" r="1.3" fill="#333"/>
+          <circle cx="31" cy="22" r="1.3" fill="#333"/>
+          <path d="M24,26 Q28,30 32,26" stroke="#E08D3C" stroke-width="1.5" fill="none"/>
+          <path d="M16,38 Q16,32 28,32 Q40,32 40,38 L40,56 L16,56 Z" fill="#fff"/>
+          <rect x="25" y="32" width="6" height="12" fill="#E8E8E8"/>
+        </svg>
+      </div>
+      <div class="persona-text">
+        <div class="name">Cさん（高校生）</div>
+        <div class="desc">力仕事は任せて。防災訓練では配給の運搬を担当。<br>「部活で体力はあるので、重い物は自分が持ちます」</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar">
+        <svg viewBox="0 0 56 56" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="28" fill="#E8F0E0"/>
+          <circle cx="28" cy="22" r="10.5" fill="#F5D0B0"/>
+          <path d="M19,18 Q28,11 37,18 L36,20 20,20 Z" fill="#6B5B4F"/>
+          <circle cx="25" cy="22" r="1.3" fill="#333"/>
+          <circle cx="31" cy="22" r="1.3" fill="#333"/>
+          <path d="M25,26 Q28,28 31,26" stroke="#E08D3C" stroke-width="1.3" fill="none"/>
+          <path d="M16,38 Q16,32 28,32 Q40,32 40,38 L40,56 L16,56 Z" fill="#6B8E5A"/>
+        </svg>
+      </div>
+      <div class="persona-text">
+        <div class="name">Dさん（60代・男性）</div>
+        <div class="desc">車を持っているので、いざという時に物資の運搬ができる。<br>「普段は会釈くらいの付き合いだけど、その時は動きたい」</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview-note">
+    実在の11名の中から「こんなことができます」のエピソードを2〜3件。名前は仮名でOK。年代・性別・「自分にできること」の三点セットで聞く。実話があるとページの説得力が段違い。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ━━━━━━━━━━ Q&A ━━━━━━━━━━ -->
+<section id="qa">
+  <div class="section-label">Q&amp;A</div>
+  <h2>よくある心配ごと</h2>
+
+  <ul class="qa-list">
+    <li class="qa-item">
+      <div class="qa-q">自分には何もできる気がしないのですが…</div>
+      <div class="qa-a">
+        そう感じる方は少なくありません。でも「その時サポーター」に必要なのは、特別なスキルではなく「気にかけ合う気持ち」です。震災時にお隣の方に「大丈夫ですか？」と声をかける。それだけで、ひとりで不安を抱える人が減ります。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">体が不自由なので、動き回るのは難しいです</div>
+      <div class="qa-a">
+        もちろん、無理をする必要はまったくありません。「その時サポーター」は何かをしなければいけない役割ではなく、「いざという時に声をかけ合える関係」をつくっておくことが目的です。ご自宅からLINEや電話でつながっているだけでも、十分に助け合いの一員です。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">地区長や班長とどう違うの？</div>
+      <div class="qa-a">
+        地区長や班長は自治会の役職で、任期や担当業務があります。「その時サポーター」は役職ではありません。当番も義務もなく、「いざという時に気にかけ合いましょう」という、ゆるやかなつながりです。
+      </div>
+    </li>
+
+    <li class="qa-item">
+      <div class="qa-q">登録したら、毎回参加しなきゃいけないの？</div>
+      <div class="qa-a">
+        いいえ。参加を強制するものではありません。体調が優れないとき、都合がつかないときは、遠慮なくお休みしてください。「できるときに、できることを」が基本です。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">高校生ですが、何かできることはありますか？</div>
+      <div class="qa-a">
+        大歓迎です！ 力仕事、小さなお子さんの見守り、スマホ操作のお手伝いなど、若い方がいてくれると本当に心強いです。もちろん無理はしなくて大丈夫。まずは防災訓練に一度来てみるところからどうぞ。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">忙しくて、定期的な活動は無理です</div>
+      <div class="qa-a">
+        定期的な集まりへの参加は必須ではありません。普段は防災だよりやLINEで情報を受け取るだけ。実際に動くのは災害が起きた「その時」です。年に1〜2回の防災訓練に参加いただけたら嬉しいですが、これも強制ではありません。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">LINEの通知がたくさん届くようになりませんか？</div>
+      <div class="qa-a">
+        自治会LINE公式アカウントからの配信は月に1〜2回程度です。災害時は安否確認などで臨時の連絡が届きますが、普段はとても静かです。通知の頻度を抑えることを大切にしています。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">LINEやスマホの操作に自信がないのですが…</div>
+      <div class="qa-a">
+        防災訓練や自治会の集まりで、操作をお手伝いします。「スマホクエスト」というスマホ初心者向けの講座も開いていますので、お気軽にどうぞ。LINEが難しい方は、従来の電話連絡網でもカバーしますのでご安心ください。
+      </div>
+    </li>
+    <li class="qa-item">
+      <div class="qa-q">LINEの登録に費用はかかりますか？</div>
+      <div class="qa-a">
+        かかりません。LINEアプリは無料です。自治会からの情報を受け取るのに追加の通信料もかかりません（通常のスマホの通信契約の範囲内です）。
+      </div>
+    </li>
+  </ul>
+
+  <div class="interview-note">
+    実際にサポーター11名や住民から出た質問・不安があれば追加。「断るのが申し訳ない」「引っ越したらどうなる」なども想定されるか確認。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ━━━━━━━━━━ 震災時の流れ ━━━━━━━━━━ -->
+<section id="flow">
+  <div class="section-label">FLOW</div>
+  <h2>震災が起きたら、どう動く？</h2>
+
+  <!-- フローイラスト -->
+  <div class="flow-illust">
+    <svg viewBox="0 0 340 100" width="340" height="100" xmlns="http://www.w3.org/2000/svg">
+      <!-- ステップ1: 家で安全確認 -->
+      <g transform="translate(30,15)">
+        <rect x="-20" y="10" width="40" height="30" rx="3" fill="#E8F0E0"/>
+        <polygon points="-20,10 0,-5 20,10" fill="#D4836B"/>
+        <rect x="-5" y="25" width="10" height="15" rx="1" fill="#8B6E5A"/>
+        <circle cx="0" cy="55" r="8" fill="#F5D0B0"/>
+        <path d="M-3,53 Q0,56 3,53" stroke="#5B7E3B" stroke-width="1" fill="none"/>
+        <text x="0" y="78" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">安全確保</text>
+      </g>
+      <!-- 矢印 -->
+      <path d="M60,45 L85,45" stroke="#CCC" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- ステップ2: スマホで報告 -->
+      <g transform="translate(115,15)">
+        <rect x="-8" y="8" width="16" height="28" rx="3" fill="#4A7AB5"/>
+        <rect x="-6" y="11" width="12" height="20" rx="1" fill="#B8D4E8"/>
+        <text x="0" y="24" text-anchor="middle" font-size="7" fill="#4A7AB5" font-weight="700" font-family="sans-serif">LINE</text>
+        <circle cx="0" cy="55" r="8" fill="#F5D0B0"/>
+        <path d="M-3,53 Q0,56 3,53" stroke="#5B7E3B" stroke-width="1" fill="none"/>
+        <rect x="-4" y="42" width="8" height="5" rx="1" fill="#F5D0B0"/>
+        <text x="0" y="78" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">安否報告</text>
+      </g>
+      <!-- 矢印 -->
+      <path d="M145,45 L170,45" stroke="#CCC" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- ステップ3: ご近所に声かけ -->
+      <g transform="translate(200,15)">
+        <circle cx="-10" cy="30" r="8" fill="#F5D0B0"/>
+        <circle cx="10" cy="30" r="8" fill="#F5D0B0"/>
+        <path d="M-6,28 Q-10,32 -6,32" stroke="#333" stroke-width="0.8" fill="none"/>
+        <path d="M6,28 Q10,32 6,32" stroke="#333" stroke-width="0.8" fill="none"/>
+        <rect x="-8" y="10" width="16" height="10" rx="5" fill="rgba(255,255,255,0.9)" stroke="#5B7E3B" stroke-width="0.8"/>
+        <text x="0" y="18" text-anchor="middle" font-size="6" fill="#5B7E3B" font-family="sans-serif">大丈夫?</text>
+        <text x="0" y="78" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">声かけ</text>
+      </g>
+      <!-- 矢印 -->
+      <path d="M230,45 L255,45" stroke="#CCC" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- ステップ4: みんなで助け合い -->
+      <g transform="translate(290,15)">
+        <circle cx="-12" cy="28" r="7" fill="#F5D0B0"/>
+        <circle cx="0" cy="24" r="7" fill="#F5D0B0"/>
+        <circle cx="12" cy="28" r="7" fill="#F5D0B0"/>
+        <path d="M0,10 C0,5 -6,3 -6,8 C-6,12 0,17 0,17 C0,17 6,12 6,8 C6,3 0,5 0,10Z" fill="#E08D3C" opacity="0.6"/>
+        <text x="0" y="78" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">助け合い</text>
+      </g>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#CCC"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-text"><strong>まず自分と家族の安全を確保</strong><br>自分が安全でなければ、誰も助けられません。</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-text"><strong>LINEで安否を報告</strong><br>自治会のLINE公式アカウントに「無事です」と送信。</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-text"><strong>ご近所に声をかける</strong><br>お隣、向かい、気になるお宅に「大丈夫ですか？」</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-text"><strong>状況をLINEで共有</strong><br>周囲の状況や困っている方の情報を報告。</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-text"><strong>できることがあれば行動</strong><br>自分の体力・状況に応じて、無理のない範囲で。</div>
+    </div>
+  </div>
+
+  <div class="interview-note">
+    この流れは正しい？　防災指針や過去の訓練と照合が必要。安否報告の具体的な方法（LINEのどの機能を使うか）、集合場所、連絡先なども確認。2025年9月の安否確認訓練はどんな流れだった？
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ━━━━━━━━━━ LINE登録 CTA ━━━━━━━━━━ -->
+<section>
+  <div class="section-label">JOIN</div>
+  <h2>LINE公式アカウントに登録する</h2>
+
+  <div class="cta-box">
+    <p>震災時の安否確認や防災情報を受け取るために、<br>関ヶ谷自治会のLINE公式アカウントにご登録ください。</p>
+
+    <!-- LINEアイコン -->
+    <div style="margin-bottom: 1rem;">
+      <svg viewBox="0 0 60 60" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="60" rx="14" fill="#06C755"/>
+        <path d="M30,12 C18,12 10,19 10,28 C10,35 14.5,40.5 22,43.5 C21.5,45.5 20.5,48.5 20.5,48.5 C20.5,48.5 20.3,49.3 20.8,49.5 C21.3,49.7 21.8,49.3 21.8,49.3 C24,47.8 27,45.5 28.5,44.3 C29,44.3 29.5,44.3 30,44.3 C42,44.3 50,37 50,28 C50,19 42,12 30,12Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <a href="#" class="cta-btn">LINEで友だち追加</a>
+    <div class="cta-sub">追加費用はかかりません ｜ 配信は月1〜2回程度</div>
+  </div>
+
+  <div class="safety-net">
+    <strong>LINEが難しい方へ</strong><br>
+    電話連絡網でもカバーしています。<br>
+    スマホの操作に不安がある方は、防災訓練や集まりの場でお手伝いしますので、お気軽にお声がけください。
+  </div>
+
+  <div class="interview-note">
+    LINE公式アカウントの友だち追加URL/QRコードを埋め込む。利用登録フォームの「その時サポーター」カテゴリ追加後にリンク。QRコード画像を作成してここに配置する。
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━ 関連リンク ━━━━━━━━━━ -->
+<section>
+  <div style="text-align: center; padding: 1rem; background: #f5f5f0; border-radius: 12px;">
+    <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">LINE登録フォームのイメージはこちら</p>
+    <a href="sonotoki-form-preview.html" style="color: #E08D3C; font-weight: 700; font-size: 0.95rem; text-decoration: none;">登録フォーム（プレビュー）を見る →</a>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━ FOOTER ━━━━━━━━━━ -->
+<div class="page-footer">
+  関ヶ谷自治会 防災部<br>
+  防災部長：寺本 ｜ 防災顧問：山本<br>
+  お問い合わせ：045-784-4447
+</div>
+
+</body>
+</html>

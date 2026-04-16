@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プレビュー：その時サポーター追加部分</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; padding: 15px; background-color: #f4f7f6; }
+        .container { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 450px; margin: auto; }
+        h2 { font-size: 18px; color: #1DB446; margin-bottom: 15px; border-left: 4px solid #1DB446; padding-left: 10px; }
+        label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 5px; color: #555; }
+        .option { display: flex; align-items: center; padding: 8px 0; cursor: pointer; transition: opacity 0.2s; }
+        input[type="checkbox"] { width: 20px; height: 20px; margin-right: 10px; accent-color: #1DB446; }
+        .recruit-box { margin-top: 20px; padding: 15px; border: 2px solid #1DB446; border-radius: 10px; background: #f0faf3; }
+        .recruit-box h3 { font-size: 15px; color: #1DB446; margin: 0 0 8px 0; }
+        .recruit-box p { font-size: 13px; color: #555; margin: 0 0 12px 0; line-height: 1.6; }
+        .recruit-box label { display: flex; align-items: center; font-size: 14px; font-weight: bold; color: #1DB446; cursor: pointer; margin-bottom: 0; }
+        .btn { display: block; width: 100%; padding: 15px; background: #1DB446; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin-top: 20px; cursor: pointer; text-align: center; }
+        .note { background: #FFF9E6; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; color: #888; border-left: 3px solid #E08D3C; }
+        .sample-banner { position: sticky; top: 0; z-index: 100; background: #888; color: #fff; text-align: center; padding: 10px 15px; font-size: 14px; font-weight: bold; letter-spacing: 0.05em; }
+        .sample-banner span { font-weight: normal; font-size: 12px; display: block; margin-top: 2px; opacity: 0.85; }
+    </style>
+</head>
+<body>
+    <div class="sample-banner">これはサンプルです（実際のフォームではありません）<span>DX委員会での検討用プレビュー</span></div>
+    <div class="container">
+        <h2>利用登録フォーム（プレビュー）</h2>
+        <div class="note">これは追加部分のプレビューです。DX応援団の下に「その時サポーター」セクションが追加されます。</div>
+
+        <!-- 既存：DX応援団 -->
+        <div class="recruit-box">
+            <h3>DXDX応援団への参加募集</h3>
+            <p>DX委員会では、新しいシステムをいち早く試していただける「関ヶ谷応援団」への参加者を募集しています！<br>
+            DX応援団に参加すると、新機能をどこよりも早く体験でき、いただいたご意見を今後の改善に活かしていきます。お気軽にご参加ください。</p>
+            <label><input type="checkbox" id="dxSupporter"> DX応援団に参加する</label>
+        </div>
+
+        <!-- 新規追加：その時サポーター -->
+        <div class="recruit-box" style="border-color: #E08D3C; background: #FFF8F0;">
+            <h3 style="color: #E08D3C;">「その時サポーター」への登録</h3>
+            <p>「その時サポーター」は、大きな地震が起きた時にご近所で声をかけ合い、助け合うための仕組みです。特別な資格や体力は必要ありません。「できる範囲で」が合言葉です。<br><a href="sonotoki-supporter-draft.html" style="color: #E08D3C; font-size: 13px;">「その時サポーター」って？ くわしく見る →</a></p>
+            <label style="color: #E08D3C;"><input type="checkbox" id="sonotokiSupporter" onchange="toggleSonotokiSkills()"> その時サポーターに登録する</label>
+            <div id="sonotoki-skills" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f0dcc8;">
+                <p style="font-size: 13px; color: #888; margin-bottom: 8px;">できそうなことを選んでください（いくつでも）</p>
+                <label class="option" style="border-bottom: 1px solid #f0dcc8;"><input type="checkbox" name="sonotokiSkill" value="声かけ・安否確認"> ご近所への声かけ・安否確認</label>
+                <label class="option" style="border-bottom: 1px solid #f0dcc8;"><input type="checkbox" name="sonotokiSkill" value="受付・記録"> 避難所の受付・記録</label>
+                <label class="option" style="border-bottom: 1px solid #f0dcc8;"><input type="checkbox" name="sonotokiSkill" value="力仕事・運搬"> 力仕事・物資の運搬</label>
+                <label class="option" style="border-bottom: 1px solid #f0dcc8;"><input type="checkbox" name="sonotokiSkill" value="車での移動・運搬"> 車での移動・運搬</label>
+                <label class="option" style="border-bottom: 1px solid #f0dcc8;"><input type="checkbox" name="sonotokiSkill" value="スマホ・LINE操作サポート"> スマホ・LINE操作のお手伝い</label>
+                <label class="option"><input type="checkbox" name="sonotokiSkill" value="自宅からの連絡係"> 自宅からの電話・LINE連絡係</label>
+            </div>
+        </div>
+
+        <button class="btn" onclick="alert('プレビューです')">この内容で登録する</button>
+    </div>
+
+<script>
+    function toggleSonotokiSkills() {
+        const mainCb = document.getElementById('sonotokiSupporter');
+        const skillsDiv = document.getElementById('sonotoki-skills');
+        if (mainCb.checked) {
+            skillsDiv.style.display = 'block';
+        } else {
+            skillsDiv.style.display = 'none';
+            document.querySelectorAll('input[name="sonotokiSkill"]').forEach(cb => { cb.checked = false; });
+        }
+    }
+</script>
+</body>
+</html>
